@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34316.72
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Guumbo.SpeakPad", "Guumbo.SpeakPad.csproj", "{D68393E1-2275-451A-A93B-B705A121E37A}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Guumbo.SpeakPad_Installer", "..\SpeakPad_Installer\SpeakPad_Installer.vdproj", "{CD8557CB-0B98-4D99-B549-19ED368EE978}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Guumbo.Generics", "..\..\Guumbo.Generics\Guumbo.Generics.csproj", "{31C0D309-339B-4283-8E7B-B15B8C5D5005}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Guumbo.Controls", "..\..\Guumbo.Controls\Guumbo.Controls.csproj", "{3270EE87-7993-47C4-9C1D-40B0AA204F39}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D68393E1-2275-451A-A93B-B705A121E37A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D68393E1-2275-451A-A93B-B705A121E37A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D68393E1-2275-451A-A93B-B705A121E37A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D68393E1-2275-451A-A93B-B705A121E37A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CD8557CB-0B98-4D99-B549-19ED368EE978}.Debug|Any CPU.ActiveCfg = Debug
+		{CD8557CB-0B98-4D99-B549-19ED368EE978}.Debug|Any CPU.Build.0 = Debug
+		{CD8557CB-0B98-4D99-B549-19ED368EE978}.Release|Any CPU.ActiveCfg = Release
+		{CD8557CB-0B98-4D99-B549-19ED368EE978}.Release|Any CPU.Build.0 = Release
+		{31C0D309-339B-4283-8E7B-B15B8C5D5005}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31C0D309-339B-4283-8E7B-B15B8C5D5005}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31C0D309-339B-4283-8E7B-B15B8C5D5005}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31C0D309-339B-4283-8E7B-B15B8C5D5005}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3270EE87-7993-47C4-9C1D-40B0AA204F39}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3270EE87-7993-47C4-9C1D-40B0AA204F39}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3270EE87-7993-47C4-9C1D-40B0AA204F39}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3270EE87-7993-47C4-9C1D-40B0AA204F39}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {55E04992-08EA-46E1-BC1D-35233C1B2792}
+	EndGlobalSection
+	EndGlobal

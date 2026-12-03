@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D68393E1-2275-451A-A93B-B705A121E37A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Guumbo.SpeakPad</RootNamespace>
+    <AssemblyName>Guumbo.SpeakPad</AssemblyName>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Resources\SoundFile.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.0" />
+    <PackageReference Include="System.Speech" Version="11.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="MainWindowModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Settings.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\SoundFile.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Run.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Stop.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Pause.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\GlyphRight.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\OpenFolder.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Minimize_16x.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Upload_gray.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Download_grey.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\CloseSolution_inverse.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\ObjectFile.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Previous.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Guumbo.Controls\Guumbo.Controls.csproj">
+      <Project>{3270ee87-7993-47c4-9c1d-40b0aa204f39}</Project>
+      <Name>Guumbo.Controls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Guumbo.Generics\Guumbo.Generics.csproj">
+      <Project>{31c0d309-339b-4283-8e7b-b15b8c5d5005}</Project>
+      <Name>Guumbo.Generics</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+
+</Project>

@@ -1,0 +1,96 @@
+﻿<Window x:Class="Guumbo.SpeakPad.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Speak Pad" 
+        MaxHeight="400" 
+        Height="131" 
+        Width="523" 
+        Loaded="Window_Loaded"
+        
+        Icon="Resources/SoundFile.ico"
+        SizeToContent="Height"
+        xmlns:my="clr-namespace:System.Speech.Synthesis;assembly=System.Speech"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:gum="clr-namespace:Guumbo.Controls;assembly=Guumbo.Controls"  
+        >
+    <!--WindowStyle="ThreeDBorderWindow"-->
+    <Window.Resources>
+        <ObjectDataProvider x:Key="enumVoiceAge" MethodName="GetValues" 
+                            ObjectType="{x:Type sys:Enum}"
+                            >
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="my:VoiceAge"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="2,2,2,2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="4*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="6*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Grid.Row="0" Height="24" Grid.Column="0">
+                <Button Name="btnShrink" Click="BtnShrink_Click" ToolTip="Shrink" >
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Resources/Upload_gray.ico" VerticalAlignment="Stretch" Name="imgUp"/>
+                        <Image Source="/Resources/Download_grey.ico" VerticalAlignment="Stretch" Visibility="Collapsed" Name="imgDown" />
+                    </StackPanel>
+                </Button>
+                <gum:FileDialogButtonOpen Name="mnuFileOpen" FileOK="MnuFileOpen_FileOK"  ToolTip="Open File" Margin="2"/>
+                <Button Name="mnuStop" Click="mnuStop_Click" ToolTip="Stop" >
+                    <Image Source="/Resources/Stop.ico"/>
+                </Button>
+                <Button Name="mnuSpeakStart" Click="MnuSpeak_Click" ToolTip="Start" >
+                    <Image Source="/Resources/Run.ico"/>
+                </Button>
+                <Button Name="mnuSpeakPause" Click="MnuSpeakPause_Click" ToolTip="Pause" >
+                    <Image Source="/Resources/Pause.ico"/>
+                </Button>
+                <Menu>
+                    <MenuItem Name="mnuSettings" >
+                        <MenuItem.Header>
+                            <Image Name="imgSettings" Source="Resources/Settings.ico"/>
+                        </MenuItem.Header>
+                        <gum:MenuItemCheckList Name="cmbVoices" Header="Voice" DisplayMemberPath="VoiceInfo.Name" 
+                                                SelectedItemChanged="CmbVoices_SelectedItemChanged"/>
+
+                        <!--<ctls:MenuItemCheckList Name="cmbCultures" Header="Culture" DisplayMemberPath="Name" 
+                                                SelectedItemChanged="CmbCultures_SelectedItemChanged"/>-->
+                        <MenuItem Header="Rate">
+                            <StackPanel>
+                                <Slider Name="sliRate" ValueChanged="sliRate_ValueChanged" Minimum="-10" Maximum="10" Width="100"/>
+                            </StackPanel>
+                        </MenuItem>
+                        <MenuItem Visibility="Hidden" Name="mnuAge" Header="Age" ItemsSource="{Binding Source={StaticResource enumVoiceAge}}" Click="MenuItem_Click" />
+                    </MenuItem>
+                </Menu>
+            </StackPanel>
+            <Grid  Grid.Column="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="6*" />
+                    <ColumnDefinition Width="4*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Name="Status" Text="Ready." Margin="2" Grid.Column="0" TextAlignment="Right"/>
+                <ProgressBar Name="Progress" MinWidth="100" Margin="2" Grid.Column="1" />
+            </Grid>
+        </Grid>
+        <gum:TextArea Name="txtSpokenText" 
+            Text="{Binding TextToSpeak,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" 
+            Grid.Row="1"
+                       TextWrapping="Wrap"
+                       
+            />
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Name="StatusBar">
+        </StackPanel>
+    </Grid>
+</Window>

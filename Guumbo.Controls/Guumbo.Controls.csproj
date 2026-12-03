@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3270EE87-7993-47C4-9C1D-40B0AA204F39}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Guumbo.Controls</RootNamespace>
+    <AssemblyName>Guumbo.Controls</AssemblyName>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Bar.cs" />
+    <Compile Include="Container.cs" />
+    <Compile Include="ControlExtensions.cs" />
+    <Compile Include="ControlPositioningExtensions.cs" />
+    <Compile Include="CustomControlsExtensions.cs" />
+    <Compile Include="DialogIcon.cs" />
+    <Compile Include="FileDialogButton.cs" />
+    <Compile Include="FileDialogButtonNew.cs" />
+    <Compile Include="FileDialogButtonOpen.cs" />
+    <Compile Include="FileDialogButtonSave.cs" />
+    <Compile Include="FileInfoExtensions.cs" />
+    <Compile Include="GlobalSuppressions.cs" />
+    <Compile Include="GridUnitTypeExtensions.cs" />
+    <Compile Include="IconButton.cs" />
+    <Compile Include="ImageExtensions.cs" />
+    <Compile Include="INotifyPropertyChangedExtension.cs" />
+    <Compile Include="IOnPropertyChanged.cs" />
+    <Compile Include="MenuitemCheckable.cs" />
+    <Compile Include="MenuItemCheckList.cs" />
+    <Compile Include="Nodes\BaseNode.cs" />
+    <Compile Include="Nodes\BaseStringNode.cs" />
+    <Compile Include="Nodes\DynamicItemNode.cs" />
+    <Compile Include="Nodes\DynamicListNode.cs" />
+    <Compile Include="Nodes\IRenderGrid.cs" />
+    <Compile Include="PanelExtensions.cs" />
+    <Compile Include="PropBag.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="TabItemExtensions.cs" />
+    <Compile Include="TableGrid.cs" />
+    <Compile Include="TextArea.cs" />
+    <Compile Include="WindowExtensions.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Create.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Database.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Open.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Run.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Save.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Guumbo.Generics\Guumbo.Generics.csproj">
+      <Project>{31c0d309-339b-4283-8e7b-b15b8c5d5005}</Project>
+      <Name>Guumbo.Generics</Name>
+    </ProjectReference>
+  </ItemGroup>
+
+</Project>
